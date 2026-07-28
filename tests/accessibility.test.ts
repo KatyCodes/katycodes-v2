@@ -30,6 +30,7 @@ test("core text colors meet WCAG AA contrast", () => {
 test("page includes keyboard and screen-reader support", () => {
   assert.match(html, /class="skip-link"/);
   assert.match(html, /aria-live="polite"/);
+  assert.match(html, /id="command"[^>]+autofocus/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /body\[data-theme="midnight"\] \.try-bubble/);
