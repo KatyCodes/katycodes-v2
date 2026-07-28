@@ -52,7 +52,13 @@ test("theme commands expose an explicit visual mode", () => {
 test("authentic shell commands return portfolio-specific output", () => {
   assert.match(runCommand("man katy").lines.join(" "), /full-stack software engineer/i);
   assert.match(runCommand("uname -a").lines.join(" "), /KatyCodes/);
-  assert.match(runCommand("git log --oneline").lines.join(" "), /portfolio v2/i);
+  assert.match(runCommand("git log ").lines.join(" "), /portfolio v2/i);
+});
+
+test("every command advertised by man katy works", () => {
+  for (const command of ["katy", "katy --build", "katy --debug", "katy --collaborate", "katy --add-personality"]) {
+    assert.doesNotMatch(runCommand(command).title ?? "", /command not found/i);
+  }
 });
 
 test("secret commands reveal Easter eggs", () => {

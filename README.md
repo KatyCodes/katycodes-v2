@@ -4,7 +4,7 @@ Katy Henning's terminal-inspired portfolio, built as a lightweight static site f
 
 ## Highlights
 
-- Authentic interactive terminal with history, tab completion, keyboard shortcuts, typed output, and commands such as `man katy`, `uname -a`, and `git log --oneline`
+- Authentic interactive terminal with history, tab completion, keyboard shortcuts, typed output, and commands such as `man katy`, `uname -a`, and `git log`
 - Keyless, accessible world-map geography game ported from a 2016 collaboration with Mark Lawson
 - Browser-based Snake game modernized from Katy's original C# Windows Forms project
 - Portfolio, full résumé, downloadable PDF/DOCX, contact details, and GitHub links
@@ -32,7 +32,7 @@ The finished static site is written to `dist/`.
 
 ## Terminal commands
 
-Start with `help`. Core commands include `about`, `projects`, `resume`, `contact`, `geography`, `clear`, `history`, `pwd`, `theme`, `man katy`, `uname -a`, and `git log --oneline`. Use Tab to complete a command, Up/Down for history, Ctrl+L to clear, and Ctrl+C to cancel.
+Start with `help`. Core commands include `about`, `projects`, `resume`, `contact`, `geography`, `clear`, `history`, `pwd`, `theme`, `man katy`, `uname -a`, and `git log`. Use Tab to complete a command, Up/Down for history, Ctrl+L to clear, and Ctrl+C to cancel.
 
 ## DreamHost deployment
 

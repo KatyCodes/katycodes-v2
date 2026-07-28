@@ -578,6 +578,10 @@ form.addEventListener("submit", (event) => {
   if (input.value.trim()) execute(input.value, true);
 });
 
+form.addEventListener("click", (event) => {
+  if (!(event.target instanceof HTMLButtonElement)) input.focus();
+});
+
 input.addEventListener("keydown", (event) => {
   if (event.key === "ArrowUp") {
     event.preventDefault();
@@ -635,3 +639,4 @@ try {
 }
 
 void render(runCommand("about"));
+requestAnimationFrame(() => input.focus({ preventScroll: true }));

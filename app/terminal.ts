@@ -1,4 +1,4 @@
-export const COMMANDS = ["about", "projects", "games", "resume", "contact", "geography", "snake", "help", "clear", "history", "pwd", "theme", "man katy", "uname -a", "git log --oneline", "sudo hire katy", "coffee", "click"] as const;
+export const COMMANDS = ["about", "projects", "games", "resume", "contact", "geography", "snake", "help", "clear", "history", "pwd", "theme", "man katy", "katy", "katy --build", "katy --debug", "katy --collaborate", "katy --add-personality", "uname -a", "git log", "sudo hire katy", "coffee", "click"] as const;
 export const PRIMARY_COMMANDS = ["about", "projects", "games", "resume", "contact", "help"] as const;
 export const COMPLETIONS = [
   ...COMMANDS,
@@ -114,7 +114,7 @@ const content: Record<Exclude<CommandName, "clear">, Omit<Extract<CommandResult,
     title: "Available commands",
     lines: [
       "about · projects · games · resume · contact · geography · snake · help · clear · history · pwd · theme",
-      "Shell extras: man katy · uname -a · git log --oneline",
+      "Shell extras: man katy · katy --build · katy --debug · katy --collaborate · katy --add-personality · uname -a · git log",
       "Aliases: whoami · open projects · cat resume · email · ls · cls",
       "Keyboard: ↑/↓ history · Tab complete · Ctrl+L clear · Ctrl+C cancel",
     ],
@@ -202,13 +202,34 @@ const content: Record<Exclude<CommandName, "clear">, Omit<Extract<CommandResult,
       "NAME        katy — full-stack software engineer and practical problem solver",
       "SYNOPSIS    katy [--build] [--debug] [--collaborate] [--add-personality]",
       "DESCRIPTION Builds and supports thoughtful web applications, APIs, integrations, and production systems.",
-      "SEE ALSO    projects(1), resume(1), contact(1), coffee(6)",
+      "OPTIONS     --build · --debug · --collaborate · --add-personality",
+      "SEE ALSO    projects · resume · contact · coffee",
     ],
+  },
+  katy: {
+    title: "Katy command options",
+    lines: ["Try: katy --build · katy --debug · katy --collaborate · katy --add-personality"],
+  },
+  "katy --build": {
+    title: "Build mode",
+    lines: ["Turns practical requirements into reliable web applications, APIs, integrations, and well-tested releases."],
+  },
+  "katy --debug": {
+    title: "Debug mode",
+    lines: ["Reproduces the problem, follows the evidence, fixes the root cause, and leaves a regression test behind."],
+  },
+  "katy --collaborate": {
+    title: "Collaboration mode",
+    lines: ["Communicates clearly, asks useful questions, shares context, and helps the whole team ship with confidence."],
+  },
+  "katy --add-personality": {
+    title: "Personality added. ✨",
+    lines: ["Useful software can still be human, memorable, and a little delightfully weird."],
   },
   "uname -a": {
     lines: ["KatyCodes 2.0.0 portfolio-web DreamHost/static TypeScript JavaScript WCAG-AA"],
   },
-  "git log --oneline": {
+  "git log": {
     title: "main",
     lines: [
       "2f9a7d1 (HEAD -> main) ship KatyCodes portfolio v2.0",
