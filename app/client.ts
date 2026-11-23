@@ -8,6 +8,7 @@ import { select } from "d3-selection";
 import { zoom, zoomIdentity } from "d3-zoom";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
+import { installButtonGuard } from "./action-guard";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 
 type CountryProperties = { name: string };
@@ -28,6 +29,7 @@ const portfolioWindow = document.querySelector<HTMLElement>("#portfolio-window")
 const portfolioWindowTitle = document.querySelector<HTMLElement>("#portfolio-window-title")!;
 const onlineStatus = document.querySelector<HTMLElement>("#online-status")!;
 const windowControls = [...document.querySelectorAll<HTMLButtonElement>("[data-window-action]")];
+installButtonGuard(document);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const shellHistory = new ShellHistory();
 const konamiDetector = new KonamiDetector();
@@ -250,6 +252,7 @@ function createSnakeGame() {
     const button = element("button");
     button.type = "button";
     button.dataset.direction = direction;
+    button.dataset.allowRapidClicks = "true";
     button.setAttribute("aria-label", `Move ${direction}`);
     button.textContent = ({ up: "↑", down: "↓", left: "←", right: "→" })[direction];
     button.addEventListener("click", () => steer(direction));
