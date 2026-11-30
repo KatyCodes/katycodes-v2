@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Katy Henning’s playful command-line portfolio: thoughtful software, practical problem-solving, and things that click." />
+    <meta name="description" content="Katy Henning is a Software Engineer &amp; Support Operations Professional building C#/.NET, JavaScript, React, API, and AI solutions that improve customer and team experiences." />
     <meta name="theme-color" content="#dce5f6" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://katycodes.com/" />
     <meta property="og:title" content="Katy Codes — I make things click." />
-    <meta property="og:description" content="Katy Henning’s interactive command-line portfolio." />
+    <meta property="og:description" content="Software engineering and support operations across C#/.NET, JavaScript, React, APIs, and AI workflows." />
     <meta property="og:image" content="https://katycodes.com/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://katycodes.com/" />
@@ -20,6 +20,13 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <aside class="mobile-notice" id="mobile-notice" aria-labelledby="mobile-notice-title" hidden>
+      <div>
+        <strong id="mobile-notice-title">The full terminal lives on desktop.</strong>
+        <p>You’re seeing the streamlined, touch-friendly version. Visit on a computer later for commands and Easter eggs.</p>
+      </div>
+      <button type="button" id="mobile-notice-dismiss" aria-label="Dismiss desktop experience notice">got it</button>
+    </aside>
     <main class="site-shell" id="main-content">
       <div class="ambient ambient-one" aria-hidden="true"></div>
       <div class="ambient ambient-two" aria-hidden="true"></div>
@@ -39,20 +46,20 @@
           <div class="intro">
             <p class="eyebrow">KATYCODES.COM / v2.0</p>
             <h1>I make things <button class="click-trigger" id="click-trigger" type="button" aria-label="Run the hidden click command">click.</button></h1>
-            <p class="dek">Full-stack software engineer building reliable web applications, integrations, and practical AI-assisted workflows.</p>
+            <p class="dek">Software Engineer &amp; Support Operations Professional working across C#/.NET, JavaScript, React, APIs, and AI workflows—building technical solutions that improve customer and team experiences.</p>
           </div>
 
-          <nav class="command-menu" id="command-menu" aria-label="Portfolio commands"></nav>
+          <nav class="command-menu" id="command-menu" aria-label="Portfolio sections"></nav>
 
           <noscript>
             <section class="noscript-card" aria-labelledby="noscript-title">
               <h2 id="noscript-title">JavaScript is off, but the important bits still work.</h2>
-              <p>Katy Henning is a full-stack software engineer building and supporting thoughtful web applications.</p>
+              <p>Katy Henning is a Software Engineer &amp; Support Operations Professional building technical solutions that improve customer and team experiences.</p>
               <p><a href="/Katy_Henning_Resume.pdf">Download the résumé</a> · <a href="mailto:katyannhenning@gmail.com">Email Katy</a> · <a href="https://github.com/KatyCodes">Visit GitHub</a></p>
             </section>
           </noscript>
 
-          <section class="terminal-console" aria-label="Interactive command line">
+          <section class="terminal-console" id="terminal-console" aria-label="Interactive command line">
             <span class="try-bubble" aria-hidden="true">try it ↓</span>
             <div class="terminal-console-bar">
               <div class="console-controls" aria-label="Terminal window controls">
@@ -83,7 +90,7 @@
     <div class="konami-toast" id="konami-toast" role="status" aria-live="polite" hidden>
       <span class="pixel-spark" aria-hidden="true"></span>
       <strong>Achievement unlocked</strong>
-      <span>Katy mode: ON</span>
+      <span>Katy mode: 20 seconds of confetti!</span>
     </div>
   </body>
 </html>

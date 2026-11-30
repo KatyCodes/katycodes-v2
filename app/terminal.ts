@@ -1,4 +1,4 @@
-export const COMMANDS = ["about", "projects", "games", "resume", "contact", "geography", "snake", "help", "clear", "history", "pwd", "theme", "man katy", "katy", "katy --build", "katy --debug", "katy --collaborate", "katy --add-personality", "uname -a", "git log", "sudo hire katy", "coffee", "click"] as const;
+export const COMMANDS = ["about", "projects", "games", "resume", "contact", "geography", "snake", "help", "clear", "history", "pwd", "theme", "man katy", "uname -a", "git log", "coffee", "click", "rm -rf"] as const;
 export const PRIMARY_COMMANDS = ["about", "projects", "games", "resume", "contact", "help"] as const;
 export const COMPLETIONS = [
   ...COMMANDS,
@@ -18,63 +18,68 @@ export type CommandResult =
   | { kind: "content"; command: string; title?: string; lines: string[]; links?: { label: string; href: string }[]; projects?: ProjectItem[]; repositories?: RepositoryItem[]; resume?: ResumeSection[]; theme?: "light" | "midnight"; game?: "geography" | "snake" }
   | { kind: "clear"; command: "clear" };
 
-export type ProjectItem = { title: string; image: string; note: string; role: string; stack: string[]; outcome: string; href?: string };
-export type RepositoryItem = { title: string; description: string; language: string; href: string };
-export type ResumeEntry = { title?: string; meta?: string; details: string[] };
-export type ResumeSection = { heading: string; entries: ResumeEntry[] };
+export type ProjectItem =
+{ title: string; image: string; note: string; role: string; stack: string[]; outcome: string; href?: string; linkLabel?: string };
+export type RepositoryItem =
+{ title: string; description: string; language: string; href: string };
+export type ResumeEntry =
+{ title?: string; meta?: string; details: string[] };
+export type ResumeSection =
+{ heading: string; entries: ResumeEntry[] };
 
 const fullResume: ResumeSection[] = [
   {
     heading: "Professional summary",
-    entries: [{ details: ["Full-stack software engineer with 8+ years of experience building and supporting web applications across C#, .NET, JavaScript, PHP, React, and WordPress environments. Skilled in AI-assisted development, production delivery, cloud and DNS operations, cross-functional collaboration, and practical troubleshooting within Agile teams."] }],
+    entries: [{ details: ["Software engineer and technical product owner with 8+ years of experience turning customer, operational, and business needs into production software, integrations, workflows, and support systems. Combines hands-on C#/.NET, JavaScript, React, API, and AI-assisted development with product ownership, requirements clarification, cross-functional delivery, documentation, training, and production troubleshooting."] }],
   },
   {
-    heading: "Technical skills",
+    heading: "Core skills",
     entries: [{ details: [
-      "Languages: C#, JavaScript, TypeScript, PHP, Java, SQL",
-      "Frameworks & platforms: .NET Core, ASP.NET, React, Node.js, WordPress, CodeIgniter, Joomla, Shopify",
-      "APIs & data: REST APIs, third-party integrations, JSON, authentication, MySQL, PostgreSQL",
-      "Cloud & delivery: Azure DevOps, AWS, Cloudflare, Docker, GitHub Actions, CI/CD pipelines, Git, Jira, Trello",
-      "Engineering practices: TDD, SOLID principles, clean code, refactoring, Agile, Scrum, debugging, troubleshooting",
-    ] }],
-  },
-  {
-    heading: "AI-assisted development",
-    entries: [{ details: [
-      "Tools: Claude, OpenAI Codex, GitHub Copilot, ChatGPT, Google Gemini, and Cursor",
-      "Applied experience: Code generation, refactoring, debugging, test development, documentation, technical research, prompt design, context management, human-in-the-loop review, and agent-assisted workflows.",
+      "Engineering: C#, .NET, JavaScript, TypeScript, React, Node.js, PHP, HTML, CSS, REST APIs, JSON, SQL, MySQL, authentication",
+      "Product and delivery: Product ownership, backlog prioritization, epics, user stories, task decomposition, requirements clarification, Agile delivery",
+      "AI and automation: Human-in-the-loop AI, AI workflow design, output validation, GitHub Copilot, Claude, Codex, Cursor, ChatGPT, Hive AI",
+      "Support operations: Workflow improvement, contact-driver analysis, issue escalation, knowledge-base governance, SOPs, training, customer communication",
+      "Platforms: Jira, Confluence, Zendesk, Salesforce, Azure DevOps, GitHub Actions, CI/CD, Docker, AWS, Cloudflare, Linux, WordPress",
     ] }],
   },
   {
     heading: "Professional experience",
     entries: [
       {
-        title: "Software Engineer | CD Baby",
-        meta: "Oct 2020 – Present",
+        title: "Software Engineer | Product Manager | CD Baby",
+        meta: "Oct 2020 – Sep 2026",
         details: [
-          "Integrated multiple AI services, including Hive AI, to review album artwork for inappropriate or inaccurate content, reducing rejection rates from digital service providers by approximately 30%.",
-          "Integrated the Music Fights Fraud Alliance (MFFA) service to identify bad actors attempting to submit music they did not own, strengthening content authenticity protections.",
-          "Build and enhance production applications and REST API integrations using C#, .NET, JavaScript, TypeScript, React, PHP, JSON, and authentication workflows.",
-          "Deliver applications through Azure DevOps and GitHub Actions CI/CD workflows, use Docker, and manage production DNS configurations through Cloudflare.",
+          "Owned epics, user stories, engineering tasks, prioritization, and work assignment during a product-management transition while contributing directly to implementation and delivery.",
+          "Built and enhanced production applications and REST APIs using C#, .NET, JavaScript, TypeScript, React, PHP, JSON, SQL, and authentication workflows.",
+          "Designed and implemented a human-in-the-loop Hive AI album-cover review workflow with thresholds, exceptions, validation, quality checks, and required human review, increasing processing capacity by approximately 30%.",
+          "Enhanced an authenticated Zendesk AI integration using webhooks so signed-in customers could securely retrieve account-specific distribution and payout information.",
+          "Established automated unit testing for a new application using Moq, directing AI-assisted test generation and reviewing tests, mocks, and assertions before integration.",
+          "Integrated Zendesk with Jira so support agents could see a customer's existing issue and relevant context before entering a chat.",
+          "Partnered with Trust and Safety to implement the Music Fights Fraud Alliance program and built an internal tool that identified fraudulent, unauthorized, and suspected AI-generated submissions before distribution.",
+          "Modernized application models and legacy database tables using Atlas and published applications through Azure DevOps, GitHub Actions, and Docker.",
         ],
       },
       {
-        title: "WordPress Developer | DreamHost",
+        title: "Technical Account Manager | WordPress Support | DreamHost",
         meta: "Aug 2017 – Oct 2020",
         details: [
-          "Diagnosed, maintained, and updated custom websites built with PHP, WordPress, CodeIgniter, Concrete5, and Joomla.",
-          "Provided customer-facing and internal technical support for WordPress and PHP updates, compatibility issues, and site troubleshooting.",
+          "Managed approximately 10–20 complex customer interactions per day across chat, email, tickets, and phone while earning customer-satisfaction ratings as high as 100%.",
+          "Recommended and helped implement a support-chat tagging system that revealed recurring issue trends and helped teams prioritize and escalate widespread customer problems.",
+          "Used recurring ticket and chat patterns to develop faster resolution methods, including issue grouping, bulk-response workflows, and templates for common scenarios.",
+          "Created troubleshooting guidance and internal process documentation, then trained and coached approximately 15–20 employees each year.",
+          "Diagnosed escalated Linux, Apache, PHP, MySQL, WordPress, DNS, email, and VPS issues through logs and system behavior; guided customers through migrations, performance improvements, and compromised-site recovery.",
         ],
       },
       {
         title: "Web Developer | Side Dish Studios",
         meta: "Jan 2017 – Mar 2017",
-        details: [
-          "Built a custom content management system for a social networking site using CodeIgniter.",
-          "Improved mobile usability with responsive JavaScript, jQuery, and Skeleton development; refreshed a Shopify interface and implemented a custom PHP contact form.",
-        ],
+        details: ["Built a custom CodeIgniter content-management system and delivered responsive JavaScript, jQuery, Shopify, and PHP enhancements."],
       },
     ],
+  },
+  {
+    heading: "Selected project",
+    entries: [{ title: "KatyCodes.com | Personal software project", details: ["Uses Codex for agentic planning, implementation, debugging, testing, and iterative refinement while personally validating architecture, functionality, accessibility, and generated code."] }],
   },
   {
     heading: "Education",
@@ -84,6 +89,17 @@ const fullResume: ResumeSection[] = [
     ],
   },
 ];
+
+const askKatyProject: ProjectItem = {
+  title: "Ask Katy",
+  image: "/projects/ask-katy.svg",
+  note: "Interactive AI cover letter",
+  role: "Product design and full-stack development",
+  stack: ["React", "TypeScript", "Python", "FastAPI", "OpenAI API", "SQLite", "TDD"],
+  outcome: "Turns a static cover letter into a private, job-specific conversation grounded in career information Katy has approved.",
+  href: "https://katycodes.com/for/test-company/ai-solutions-engineer",
+  linkLabel: "try Ask Katy ↗",
+};
 
 const legacyProjects: ProjectItem[] = [
   { title: "Float:West", image: "/projects/float-west.webp", note: "Selected web work", role: "Front-end implementation", stack: ["Responsive UI", "JavaScript"], outcome: "A preserved snapshot of client-facing work; expanded case study in progress." },
@@ -110,30 +126,37 @@ const aliases: Record<string, CommandName> = {
 };
 
 const content: Record<Exclude<CommandName, "clear">, Omit<Extract<CommandResult, { kind: "content" }>, "kind" | "command">> = {
-  help: {
-    title: "Available commands",
+  "rm -rf": {
+    title: "you broke it!!",
     lines: [
-      "about · projects · games · resume · contact · geography · snake · help · clear · history · pwd · theme",
-      "Shell extras: man katy · katy --build · katy --debug · katy --collaborate · katy --add-personality · uname -a · git log",
-      "Aliases: whoami · open projects · cat resume · email · ls · cls",
-      "Keyboard: ↑/↓ history · Tab complete · Ctrl+L clear · Ctrl+C cancel",
+      "just kidding, but nice try!",
+    ],
+  },
+  help: {
+    title: "Explore KatyCodes",
+    lines: [
+      "Choose a section below: about · projects · games · resume · contact",
+      "On a computer, you can also type those names into the terminal.",
+      "Terminal extras: geography · snake · theme · man katy · uname -a · git log",
+      "Keyboard shortcuts: ↑/↓ history · Tab complete · Ctrl+L clear · Ctrl+C cancel",
     ],
     links: PRIMARY_COMMANDS.map((command) => ({ label: command, href: `#${command}` })),
   },
   about: {
     title: "Hello, I’m Katy.",
     lines: [
-      "I’m a full-stack software engineer with 8+ years of experience building and supporting web applications.",
-      "I like thoughtful software, useful details, practical problem-solving, and a little personality.",
+      "I’m a Software Engineer and Support Operations Professional with 8+ years of experience building and supporting technical solutions.",
+      "I work across C#/.NET, JavaScript, React, APIs, AI workflows, production troubleshooting, and cross-functional delivery.",
+      "I care about solutions that work technically—and make life better for customers, support teams, and product partners.",
     ],
   },
   projects: {
     title: "Things I’ve made",
     lines: [
       "A mix of client-facing web work and code from my GitHub archive.",
-      "The screenshots made the trip. Better project stories are next.",
+      "The screenshots made the trip. More project stories are next.",
     ],
-    projects: legacyProjects,
+    projects: [askKatyProject, ...legacyProjects],
     repositories: featuredRepositories,
     links: [{ label: "all GitHub repositories", href: "https://github.com/KatyCodes?tab=repositories" }],
   },
@@ -149,12 +172,11 @@ const content: Record<Exclude<CommandName, "clear">, Omit<Extract<CommandResult,
     ],
   },
   resume: {
-    title: "Katy Henning — Software Engineer",
+    title: "Katy Henning — Software Engineering & Support Operations",
     lines: ["Portland, OR · 503-369-7542 · katyannhenning@gmail.com"],
     resume: fullResume,
     links: [
       { label: "download PDF résumé", href: "/Katy_Henning_Resume.pdf" },
-      { label: "download Word résumé", href: "/Katy_Henning_Resume.docx" },
     ],
   },
   contact: {
@@ -171,11 +193,6 @@ const content: Record<Exclude<CommandName, "clear">, Omit<Extract<CommandResult,
     title: "Snake",
     lines: ["Eat the pixels. Avoid the walls and yourself. Use arrows, WASD, or the controls below."],
     game: "snake",
-  },
-  "sudo hire katy": {
-    title: "Permission granted. ✓",
-    lines: ["Excellent choice. Katy has been added to your team.", "Next step: run `email` before someone else does."],
-    links: [{ label: "start the conversation", href: "mailto:katyannhenning@gmail.com?subject=Let’s%20make%20something%20click" }],
   },
   coffee: {
     title: "Brewing… ☕",
@@ -199,32 +216,11 @@ const content: Record<Exclude<CommandName, "clear">, Omit<Extract<CommandResult,
   "man katy": {
     title: "KATY(1) — General Commands Manual",
     lines: [
-      "NAME        katy — full-stack software engineer and practical problem solver",
-      "SYNOPSIS    katy [--build] [--debug] [--collaborate] [--add-personality]",
-      "DESCRIPTION Builds and supports thoughtful web applications, APIs, integrations, and production systems.",
-      "OPTIONS     --build · --debug · --collaborate · --add-personality",
-      "SEE ALSO    projects · resume · contact · coffee",
+      "NAME        katy — software engineering and support operations",
+      "SYNOPSIS    man katy",
+      "DESCRIPTION Builds technical solutions across C#/.NET, JavaScript, React, APIs, and AI workflows that improve customer and team experiences.",
+      "SEE ALSO    projects(1), resume(1), contact(1), coffee(6)",
     ],
-  },
-  katy: {
-    title: "Katy command options",
-    lines: ["Try: katy --build · katy --debug · katy --collaborate · katy --add-personality"],
-  },
-  "katy --build": {
-    title: "Build mode",
-    lines: ["Turns practical requirements into reliable web applications, APIs, integrations, and well-tested releases."],
-  },
-  "katy --debug": {
-    title: "Debug mode",
-    lines: ["Reproduces the problem, follows the evidence, fixes the root cause, and leaves a regression test behind."],
-  },
-  "katy --collaborate": {
-    title: "Collaboration mode",
-    lines: ["Communicates clearly, asks useful questions, shares context, and helps the whole team ship with confidence."],
-  },
-  "katy --add-personality": {
-    title: "Personality added. ✨",
-    lines: ["Useful software can still be human, memorable, and a little delightfully weird."],
   },
   "uname -a": {
     lines: ["KatyCodes 2.0.0 portfolio-web DreamHost/static TypeScript JavaScript WCAG-AA"],
