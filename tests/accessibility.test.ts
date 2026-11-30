@@ -62,7 +62,10 @@ test("launch metadata and static fallbacks are present", () => {
   const redirects = readFileSync(new URL("../public/.htaccess", import.meta.url), "utf8");
   assert.match(redirects, /ErrorDocument 404 \/404\.html/);
   assert.match(redirects, /https:\/\/katycodes\.com/);
+  assert.match(redirects, /RewriteRule \^admin\/\?\$ \/ask-katy\/index\.html/);
+  assert.match(redirects, /RewriteRule \^for\/\[a-z0-9-\]\+\/\[a-z0-9-\]\+\/\?\$ \/ask-katy\/index\.html/);
   assert.match(redirects, /Content-Security-Policy/);
+  assert.match(redirects, /connect-src 'self' https:\/\/api\.katycodes\.com/);
   assert.match(redirects, /frame-ancestors 'none'/);
   assert.match(redirects, /Strict-Transport-Security/);
   assert.match(redirects, /X-Content-Type-Options "nosniff"/);
