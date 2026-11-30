@@ -1,5 +1,6 @@
 import "./globals.css";
 import { COMPLETIONS, PRIMARY_COMMANDS, runCommand, type CommandResult } from "./terminal";
+import { commandFromHash, hashForCommand, type PrimaryCommand } from "./routing";
 import { KonamiDetector, ShellHistory, completeInput } from "./shell";
 import { GeographyGame } from "./geography";
 import { SnakeGame, type Direction } from "./snake";
@@ -29,12 +30,19 @@ const portfolioWindow = document.querySelector<HTMLElement>("#portfolio-window")
 const portfolioWindowTitle = document.querySelector<HTMLElement>("#portfolio-window-title")!;
 const onlineStatus = document.querySelector<HTMLElement>("#online-status")!;
 const windowControls = [...document.querySelectorAll<HTMLButtonElement>("[data-window-action]")];
+const mobileNotice = document.querySelector<HTMLElement>("#mobile-notice")!;
+const mobileNoticeDismiss = document.querySelector<HTMLButtonElement>("#mobile-notice-dismiss")!;
+
 installButtonGuard(document);
+const mobileViewport = window.matchMedia("(max-width: 700px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const shellHistory = new ShellHistory();
 const konamiDetector = new KonamiDetector();
 let renderVersion = 0;
 let konamiTimer = 0;
+let katyModeExpiresAt = 0;
+let lastConfettiTrailAt = 0;
+let lastPointerPosition = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 let activeGameCleanup: (() => void) | undefined;
 document.querySelector<HTMLElement>("#year")!.textContent = String(new Date().getFullYear());
 
@@ -255,7 +263,15 @@ function createSnakeGame() {
     button.dataset.allowRapidClicks = "true";
     button.setAttribute("aria-label", `Move ${direction}`);
     button.textContent = ({ up: "↑", down: "↓", left: "←", right: "→" })[direction];
-    button.addEventListener("click", () => steer(direction));
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      steer(direction);
+    });
+    button.addEventListener("click", (event) => {
+      // Keyboard activation emits a click with detail 0. Pointer presses are
+      // handled above so touch and mouse controls respond immediately.
+      if (event.detail === 0) steer(direction);
+    });
     controls.append(button);
   });
   const keyDirections: Record<string, Direction> = {
@@ -292,6 +308,7 @@ function applyTheme(theme: "light" | "midnight") {
 }
 
 function revealKonami() {
+  katyModeExpiresAt = Date.now() + 20_000;
   window.clearTimeout(konamiTimer);
   konamiToast.hidden = false;
   requestAnimationFrame(() => konamiToast.classList.add("is-visible"));
@@ -302,11 +319,71 @@ function revealKonami() {
     input.focus();
     input.setSelectionRange(0, 0);
   });
+  launchConfetti(window.innerWidth / 2, window.innerHeight / 3, 32);
   konamiTimer = window.setTimeout(() => {
     konamiToast.classList.remove("is-visible");
     window.setTimeout(() => { konamiToast.hidden = true; }, reducedMotion.matches ? 0 : 180);
   }, 3200);
 }
+
+function launchConfetti(x: number, y: number, count = 8) {
+  if (reducedMotion.matches) return;
+
+  const colors = ["#c9f65a", "#ff7657", "#7186ee", "#ffe08a"];
+
+  for (let index = 0; index < count; index += 1) {
+    const piece = element("span", "confetti-piece");
+
+    piece.setAttribute("aria-hidden", "true");
+    piece.style.left = `${x}px`;
+    piece.style.top = `${y}px`;
+    piece.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.setProperty(
+      "--confetti-x",
+      `${Math.random() * 150 - 75}px`,
+    );
+    piece.style.setProperty(
+      "--confetti-y",
+      `${35 + Math.random() * 115}px`,
+    );
+
+    piece.style.setProperty(
+      "--confetti-duration",
+      `${0.65 + Math.random() * 0.7}s`,
+    );
+
+    document.body.append(piece);
+
+    piece.addEventListener(
+      "animationend",
+      () => piece.remove(),
+      { once: true },
+    );
+  }
+}
+
+document.addEventListener("keydown", (event) => {
+  const katyModeIsActive = Date.now() < katyModeExpiresAt;
+
+  if (katyModeIsActive && !event.repeat) {
+    launchConfetti(lastPointerPosition.x, lastPointerPosition.y);
+  }
+});
+
+document.addEventListener("pointermove", (event) => {
+  lastPointerPosition = { x: event.clientX, y: event.clientY };
+  if (Date.now() >= katyModeExpiresAt || Date.now() - lastConfettiTrailAt < 55) return;
+
+  lastConfettiTrailAt = Date.now();
+  launchConfetti(event.clientX, event.clientY, 2);
+});
+
+document.addEventListener("pointerdown", (event) => {
+  lastPointerPosition = { x: event.clientX, y: event.clientY };
+  if (Date.now() < katyModeExpiresAt) launchConfetti(event.clientX, event.clientY, 14);
+});
 
 function setTerminalWindow(action: "pause" | "minimize" | "expand") {
   const className = `is-${action === "pause" ? "paused" : action === "minimize" ? "minimized" : "expanded"}`;
@@ -439,7 +516,7 @@ async function render(result: CommandResult) {
         link.href = project.href;
         link.target = "_blank";
         link.rel = "noreferrer";
-        link.textContent = "view code ↗";
+        link.textContent = project.linkLabel ?? "view code ↗";
         copy.append(link);
       }
       card.append(image, copy);
@@ -553,6 +630,23 @@ async function execute(value: string, replace = false, remember = true) {
     : runCommand(command);
   if (result.kind === "content" && result.theme) applyTheme(result.theme);
   await render(result);
+  if (replace && mobileViewport.matches) {
+    terminalConsole.scrollIntoView({
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+}
+
+// Opens a primary portfolio section and keeps its shareable URL in sync.
+function navigateToPrimaryCommand(command: PrimaryCommand) {
+  const hash = hashForCommand(command);
+  if (window.location.hash === hash) {
+    void execute(command, true);
+    return;
+  }
+
+  window.location.hash = hash;
 }
 
 PRIMARY_COMMANDS.forEach((command, index) => {
@@ -562,7 +656,7 @@ PRIMARY_COMMANDS.forEach((command, index) => {
   const number = element("span");
   number.textContent = `0${index + 1}`;
   button.append(number, document.createTextNode(command));
-  button.addEventListener("click", () => execute(command, true));
+  button.addEventListener("click", () => navigateToPrimaryCommand(command));
   menu.append(button);
 });
 
@@ -574,6 +668,11 @@ terminalControls.forEach((control) => {
 
 windowControls.forEach((control) => {
   control.addEventListener("click", () => setPortfolioWindow(control.dataset.windowAction as "pause" | "minimize" | "expand"));
+});
+
+mobileNoticeDismiss.addEventListener("click", () => {
+  mobileNotice.hidden = true;
+  try { window.sessionStorage.setItem("katycodes-mobile-notice", "dismissed"); } catch { /* optional storage */ }
 });
 
 form.addEventListener("submit", (event) => {
@@ -641,5 +740,15 @@ try {
   // Use the default theme when storage is unavailable.
 }
 
-void render(runCommand("about"));
-requestAnimationFrame(() => input.focus({ preventScroll: true }));
+if (mobileViewport.matches) {
+  let dismissed = false;
+  try { dismissed = window.sessionStorage.getItem("katycodes-mobile-notice") === "dismissed"; } catch { /* optional storage */ }
+  mobileNotice.hidden = dismissed;
+}
+
+window.addEventListener("hashchange", () => {
+  void execute(commandFromHash(window.location.hash), true, false);
+});
+
+void render(runCommand(commandFromHash(window.location.hash)));
+if (!mobileViewport.matches) requestAnimationFrame(() => input.focus({ preventScroll: true }));

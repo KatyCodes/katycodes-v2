@@ -29,6 +29,27 @@ test("snake cannot immediately reverse direction", () => {
   assert.equal(game.direction, "up");
 });
 
+test("snake buffers rapid turns in the order they were pressed", () => {
+  const game = new SnakeGame(12, 8, () => 0);
+  game.start();
+
+  assert.equal(game.turn("up"), true);
+  assert.equal(game.turn("left"), true);
+
+  game.tick();
+  assert.equal(game.direction, "up");
+
+  game.tick();
+  assert.equal(game.direction, "left");
+});
+
+test("snake rejects a reversal against the most recently queued turn", () => {
+  const game = new SnakeGame(12, 8, () => 0);
+
+  assert.equal(game.turn("up"), true);
+  assert.equal(game.turn("down"), false);
+});
+
 test("snake ends the game when it reaches a wall", () => {
   const game = new SnakeGame(4, 4, () => 0);
   game.start();

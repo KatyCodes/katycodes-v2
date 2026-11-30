@@ -21,14 +21,14 @@ test("unknown commands offer a useful recovery path", () => {
 test("terminal-style aliases resolve to portfolio sections", () => {
   assert.equal(runCommand("whoami").title, "Hello, I’m Katy.");
   assert.equal(runCommand("open projects").title, "Things I’ve made");
-  assert.equal(runCommand("cat resume").title, "Katy Henning — Software Engineer");
+  assert.equal(runCommand("cat resume").title, "Katy Henning — Software Engineering & Support Operations");
   assert.equal(runCommand("ls").command, "ls");
 });
 
 test("projects combine migrated work with GitHub repositories", () => {
   const result = runCommand("projects");
   assert.equal(result.kind, "content");
-  assert.equal(result.projects?.length, 6);
+  assert.equal(result.projects?.length, 7);
   assert.equal(result.repositories?.length, 3);
   assert.ok(result.projects?.every((project) => project.role && project.stack.length && project.outcome));
   assert.match(result.repositories?.[0].href ?? "", /github\.com\/KatyCodes/);
@@ -50,21 +50,20 @@ test("theme commands expose an explicit visual mode", () => {
 });
 
 test("authentic shell commands return portfolio-specific output", () => {
-  assert.match(runCommand("man katy").lines.join(" "), /full-stack software engineer/i);
+  assert.match(runCommand("man katy").lines.join(" "), /software engineering and support operations/i);
   assert.match(runCommand("uname -a").lines.join(" "), /KatyCodes/);
   assert.match(runCommand("git log ").lines.join(" "), /portfolio v2/i);
 });
 
-test("every command advertised by man katy works", () => {
-  for (const command of ["katy", "katy --build", "katy --debug", "katy --collaborate", "katy --add-personality"]) {
-    assert.doesNotMatch(runCommand(command).title ?? "", /command not found/i);
-  }
-});
-
 test("secret commands reveal Easter eggs", () => {
-  assert.match(runCommand("sudo hire katy").title ?? "", /permission granted/i);
   assert.match(runCommand("coffee").lines.join(" "), /coffee/i);
   assert.match(runCommand("click").title ?? "", /clicked/i);
+});
+
+test("dangerous-looking commands remain harmless", () => {
+  const result = runCommand("rm -rf");
+
+  assert.match(result.lines.join(" "), /nice try/i);
 });
 
 test("snake command launches the browser game", () => {

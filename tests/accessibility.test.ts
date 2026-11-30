@@ -25,6 +25,12 @@ test("core text colors meet WCAG AA contrast", () => {
   assert.ok(contrast("#d9def0", "#273154") >= 4.5);
   assert.ok(contrast("#171b3a", "#c9f65a") >= 4.5);
   assert.ok(contrast("#171b3a", "#ffe08a") >= 4.5);
+  assert.ok(contrast("#4732b8", "#ffffff") >= 4.5, "light output links");
+  assert.ok(contrast("#686e89", "#ffffff") >= 4.5, "project descriptions");
+  assert.ok(contrast("#5f6687", "#eeebff") >= 4.5, "repository descriptions");
+  assert.ok(contrast("#939abb", "#171b3a") >= 4.5, "terminal placeholder");
+  assert.ok(contrast("#f9fbff", "#273154") >= 4.5, "midnight buttons and output links");
+  assert.match(css, /\.output-links a \{ color: #4732b8; \}/);
 });
 
 test("page includes keyboard and screen-reader support", () => {
@@ -38,7 +44,12 @@ test("page includes keyboard and screen-reader support", () => {
   assert.match(html, /property="og:image"/);
   assert.ok(existsSync(new URL("../public/og.png", import.meta.url)));
   assert.ok(existsSync(new URL("../public/Katy_Henning_Resume.pdf", import.meta.url)));
-  assert.match(html, /Full-stack software engineer building reliable web applications, integrations, and practical AI-assisted workflows\./);
+  assert.match(html, /Software Engineer &amp; Support Operations Professional working across C#\/\.NET, JavaScript, React, APIs, and AI workflows/);
+  assert.match(html, /id="mobile-notice"[^>]+aria-labelledby="mobile-notice-title"/);
+  assert.match(html, /id="mobile-notice-dismiss"[^>]+aria-label="Dismiss desktop experience notice"/);
+  assert.match(css, /@media \(max-width: 700px\)/);
+  assert.match(css, /\.terminal-console-bar, \.command-line, \.try-bubble \{ display: none; \}/);
+  assert.match(css, /\.mobile-notice button \{[^}]*min-height: 44px/);
 });
 
 test("launch metadata and static fallbacks are present", () => {

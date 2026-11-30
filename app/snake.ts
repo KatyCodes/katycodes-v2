@@ -24,7 +24,7 @@ export class SnakeGame {
   direction: Direction = "right";
   readonly width: number;
   readonly height: number;
-  private nextDirection: Direction = "right";
+  private directionQueue: Direction[] = [];
   private readonly random: () => number;
 
   constructor(width = 24, height = 16, random = Math.random) {
@@ -43,14 +43,16 @@ export class SnakeGame {
   }
 
   turn(direction: Direction) {
-    if (direction === opposites[this.direction]) return false;
-    this.nextDirection = direction;
+    const latestDirection = this.directionQueue.at(-1) ?? this.direction;
+    if (direction === latestDirection || direction === opposites[latestDirection]) return false;
+    if (this.directionQueue.length >= 2) return false;
+    this.directionQueue.push(direction);
     return true;
   }
 
   tick() {
     if (this.status !== "playing") return this.status;
-    this.direction = this.nextDirection;
+    this.direction = this.directionQueue.shift() ?? this.direction;
     const vector = vectors[this.direction];
     const head = this.snake[0];
     const next = { x: head.x + vector.x, y: head.y + vector.y };
@@ -77,7 +79,7 @@ export class SnakeGame {
     this.score = 0;
     this.status = "ready";
     this.direction = "right";
-    this.nextDirection = "right";
+    this.directionQueue = [];
     this.placeFood();
   }
 
